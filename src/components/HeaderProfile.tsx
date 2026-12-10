@@ -17,7 +17,7 @@ export function HeaderProfile({}: HeaderProfileProps) {
           <div className="relative shrink-0">
             <div className="w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-2xl overflow-hidden border-2 border-[#335C67] bg-[#22383E] shadow-lg">
               <img
-                src="/images/FotoSorridente.JPG"
+                src="./images/FotoSorridente.JPG"
                 alt="Giulia Ceretto Giannone"
                 className="w-full h-full object-cover object-[center_38%]"
                 referrerPolicy="no-referrer"

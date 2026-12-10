@@ -12,16 +12,13 @@ export function AboutCVBox({}: AboutCVBoxProps) {
           
           <div className="space-y-4 text-sm sm:text-base text-white leading-relaxed font-sans font-normal">
             <p>
-              Hi! I am a Master's student in Cinema and New Media Engineering with a background in Computer Engineering.
+              Hi, I&apos;m Giulia, a game programmer with a Master&apos;s degree in Cinema and New Media Engineering and a background in Computer Engineering.
             </p>
             <p>
-              I am passionate about everything at the intersection of technology, creativity, and interactivity, and over the past few years, I have focused primarily on game development and interactive media. During my Master's studies, I had the opportunity to collaborate on numerous team projects, experimenting with different tools and development workflows.
+              I love working where technology, creativity, and interactivity meet, and I&apos;ve focused on game development and interactive media using Unity and Unreal Engine.
             </p>
             <p>
-              For one year, I was part of the Level Up Lab student team, where I worked as a programmer designing and building video game prototypes.
-            </p>
-            <p>
-              I am currently working on my Master's thesis, dedicated to video game accessibility for blind players.
+              For my thesis, in collaboration with Games on a Chair, I developed a Unity package that makes Feed It accessible to blind players through navigation, environmental description, and interaction. I also spent a year as a programmer in the multidisciplinary student team Level Up Lab, building a game prototype in Unreal Engine.
             </p>
           </div>
 

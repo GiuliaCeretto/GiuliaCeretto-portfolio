@@ -16,18 +16,18 @@ export const PROJECTS_DATA: Project[] = [
       'A story-driven platformer in Unity where the player controls a hermit crab searching for its lost mother in the ocean depths. Each level introduces unique shells granting special abilities to solve environmental puzzles and navigate hazardous currents.',
     fullDescription:
       'Shell We Go! is a prototype developed for the Game Design course at Politecnico di Torino. In my role as Gameplay Programmer, I collaborated closely with another programmer, level designer, and 2D artists, primarily focusing on implementing core gameplay mechanics and their interactions with the level.\n\nI worked on the hermit crab\'s movement system and the abilities tied to different magical shells, including double jumping, dashing, bioluminescence, and obstacle breaking. I also developed the oxygen management system, its real-time UI feedback, and interactions with enemies, environmental hazards, and level elements.',
-    coverImage: '/src/assets/images/ShellWeGo.png',
+    coverImage: './images/ShellWeGo.png',
     gallery: [
       {
-        url: '/src/assets/images/ShellWeGo.png',
+        url: './images/ShellWeGo.png',
         caption: 'Shell We Go! — Gameplay and atmospheric underwater environment'
       },
       {
-        url: '/src/assets/images/ShellWeGo1.png',
+        url: './images/ShellWeGo1.png',
         caption: 'Shell We Go! — Platforming level and exploration mechanics'
       },
       {
-        url: '/src/assets/images/ShellWeGo2.png',
+        url: './images/ShellWeGo2.png',
         caption: 'Shell We Go! — Game dynamics, environmental puzzles, and shell abilities'
       }
     ],
@@ -234,7 +234,7 @@ public class ShellController : MonoBehaviour
         controls: 'Keyboard & Mouse or Xbox/PlayStation Controller'
       }
     },
-    videoEmbedUrl: '/videos/SWG_trailer_low.mp4',
+    videoEmbedUrl: './videos/SWG_trailer_low.mp4',
     gameplayVideo: {
       title: 'Shell We Go! — Official Trailer',
       duration: '01:15',
@@ -246,8 +246,8 @@ public class ShellController : MonoBehaviour
         items: [
           'I collaborated with another programmer on developing the core gameplay mechanics, integrating them with level design and 2D visual assets created by the artists. I implemented the ability system for the different shells: double jump, dash, and bioluminescence. I also contributed to overall system integration and debugging, ensuring mechanics functioned smoothly throughout the levels.'
         ],
-        video: '/videos/SWG_clip1_low.mp4',
-        image: '/src/assets/images/ShellWeGo1.png',
+        video: './videos/SWG_clip1_low.mp4',
+        image: './images/ShellWeGo1.png',
         imageCaption: 'Shell We Go gameplay: interactions, level layout, and hermit crab locomotion',
         videoCaption: 'Clip 1 — Gameplay, shell abilities, and UI interactions (continuous loop)'
       },
@@ -256,8 +256,8 @@ public class ShellController : MonoBehaviour
         items: [
           'I developed a modular oxygen management system linked to player health, coding the progressive consumption logic and real-time HUD bubble updates in C#. I also configured underwater hazard zones where oxygen depletion is active and integrated game over / respawn conditions when air is exhausted.'
         ],
-        video: '/videos/SWG_clip2_low.mp4',
-        image: '/src/assets/images/ShellWeGo.png',
+        video: './videos/SWG_clip2_low.mp4',
+        image: './images/ShellWeGo.png',
         imageCaption: 'Oxygen depletion system and user interface in Shell We Go',
         videoCaption: 'Clip 2 — Modular oxygen system and visual feedback (continuous loop)',
         codeSnippet: {
@@ -354,8 +354,8 @@ public class ShellController : MonoBehaviour
         items: [
           'I implemented several environmental hazards, including spikes and obstacles, along with enemy interactions. I also helped build interactive environmental elements such as crumbling platforms and schools of fish that propel the player forward.'
         ],
-        video: '/videos/SWG_clip3_low.mp4',
-        image: '/src/assets/images/ShellWeGo2.png',
+        video: './videos/SWG_clip3_low.mp4',
+        image: './images/ShellWeGo2.png',
         imageCaption: 'Environmental puzzles and special shell abilities',
         videoCaption: 'Clip 3 — Hazards and environmental interactions (continuous loop)'
       }
@@ -383,28 +383,28 @@ public class ShellController : MonoBehaviour
       'An atmospheric adventure in Unreal Engine 5 where the player controls a manta ray gliding and diving across a vast desert. Gameplay focuses on fluid traversal, environmental navigation, and interactive elements including bounce pads and high-speed transit lines.',
     fullDescription:
       'Kima is an atmospheric adventure developed in Unreal Engine by the multidisciplinary student team Level Up Lab at Politecnico di Torino, completed in June 2026. The player controls a manta ray gliding over an expansive desert landscape in an experience centered around fluid motion, platforming, and environmental navigation—combining open exploration with traversal challenges to evoke a sense of discovery and progression.\n\nAs Gameplay Programmer, I worked closely with another programmer, game designers, 3D artists, and the sound designer. As my first project in Unreal Engine, this was instrumental in learning the engine from the ground up and mastering visual scripting with Blueprints, giving me methodology, rigor, and autonomy in prototyping core gameplay mechanics.',
-    coverImage: '/src/assets/images/kima/kima_screenshot_1.png',
+    coverImage: './images/kima/kima_screenshot_1.png',
     externalLink: 'https://giuliaceretto.itch.io/kima',
     videoEmbedUrl: 'https://www.youtube.com/embed/ayhpmbmGy9A',
     gallery: [
       {
-        url: '/src/assets/images/kima/kima_screenshot_1.png',
+        url: './images/kima/kima_screenshot_1.png',
         caption: 'Manta ray gliding and swimming across the sea of golden sand.'
       },
       {
-        url: '/src/assets/images/kima/kima_screenshot_2.png',
+        url: './images/kima/kima_screenshot_2.png',
         caption: 'Dynamic sand diving and surface breaching with wave-like physics.'
       },
       {
-        url: '/src/assets/images/kima/kima_screenshot_3.png',
+        url: './images/kima/kima_screenshot_3.png',
         caption: 'Aerial gliding through ancient rock formations and ruins.'
       },
       {
-        url: '/src/assets/images/kima/kima_screenshot_4.png',
+        url: './images/kima/kima_screenshot_4.png',
         caption: 'Impact physics, roll banking control, and sandy particle trails.'
       },
       {
-        url: '/src/assets/images/kima/kima_screenshot_5.png',
+        url: './images/kima/kima_screenshot_5.png',
         caption: 'Atmospheric panoramic view of the alien desert dunes.'
       }
     ],
@@ -527,7 +527,7 @@ public class ShellController : MonoBehaviour
         items: [
           'I implemented Blueprint logic for energy orb pickups: for stamina management, I developed a gradual refill system driven by Timeline interpolation, ensuring smooth and readable HUD feedback — a mechanic later streamlined in the final prototype to prioritize free-flowing traversal. Upon collecting an orb, I also programmed a temporary speed boost applying a Forward Impulse to the character and dynamically adjusting movement parameters for smooth, natural acceleration.'
         ],
-        image: '/src/assets/images/kima/kima_screenshot_3.png',
+        image: './images/kima/kima_screenshot_3.png',
         imageCaption: 'High-speed gliding, energy orb collection, and acceleration effects',
         codeSnippet: {
           title: 'Blueprint: Stamina Refill & Speed Boost (Timeline & Impulse)',
@@ -545,8 +545,8 @@ public class ShellController : MonoBehaviour
         items: [
           'I designed and implemented interactive elements that dynamically alter the manta\'s movement in 3D space, showcased in the gameplay clip: the bounce pad, built to provide a powerful vertical launch for scaling elevation and gaining aerial altitude, and the "accelerated transit line," a fast rail guide that latches onto the manta and propels it along preset trajectories through the scenery. To enrich the desert environment and structure gameplay routes, I utilized Procedural Content Generation (PCG) in Unreal Engine to dynamically and coherently distribute these interactive pads, collectibles, and hazards along the dunes.'
         ],
-        video: '/videos/Kima_clip1_low.mp4',
-        image: '/src/assets/images/kima/kima_screenshot_2.png',
+        video: './videos/Kima_clip1_low.mp4',
+        image: './images/kima/kima_screenshot_2.png',
         imageCaption: 'Manta ray locomotion, bounce pad launches, and accelerated transit lines'
       },
       {
@@ -554,7 +554,7 @@ public class ShellController : MonoBehaviour
         items: [
           'I assisted the sound designer with the technical implementation of in-game audio and music, managing FMOD Studio middleware integration in Unreal Engine. I connected audio events and sonic feedback to gameplay triggers (such as orb pickups and movement modifiers) and synchronized sound parameters in real time with the manta\'s physical responses—including cruising speed, altitude, and diving into or emerging from sand dunes—crafting an immersive and responsive dynamic soundscape.'
         ],
-        image: '/src/assets/images/kima/kima_screenshot_4.png',
+        image: './images/kima/kima_screenshot_4.png',
         imageCaption: 'Desert ruins, ambient soundscape, and gameplay element placement'
       }
     ]
@@ -574,31 +574,31 @@ public class ShellController : MonoBehaviour
       'A project developed for the Technical Art course at Politecnico di Torino: an Unreal Engine 5 development track centered around an abandoned greenhouse, featuring night lighting, materials and decals, MetaHuman integration, animation pipelines, and Niagara particle systems.',
     fullDescription:
       'This project aimed to create and integrate technical and artistic elements inside an environment built in Unreal Engine 5.\n\nThe scene is set in an abandoned greenhouse surrounded by an overgrown garden. Starting with the environment layout, we developed lighting and materials to define mood and visual fidelity. We subsequently integrated a MetaHuman with realistic animations, alongside custom visual effects built in Niagara. Finally, we directed a cinematic sequence to highlight and present the overall environment and technical milestones.',
-    coverImage: '/src/assets/images/TechArt4.png',
-    videoEmbedUrl: '/videos/Cinematica_low.mp4',
+    coverImage: './images/TechArt4.png',
+    videoEmbedUrl: './videos/Cinematica_low.mp4',
     gallery: [
       {
-        url: '/src/assets/images/TechArt4.png',
+        url: './images/TechArt4.png',
         caption: 'Greenhouse environment and Decal authoring: surface wear, moss, moisture, and imperfections on floors and brickwork.'
       },
       {
-        url: '/src/assets/images/TechArt2.png',
+        url: './images/TechArt2.png',
         caption: 'Dynamic Lighting setup and rendering: moonlit nighttime lighting, historic cast-iron streetlamps with IES profiles, and Lumen GI.'
       },
       {
-        url: '/src/assets/images/TechArt3.png',
+        url: './images/TechArt3.png',
         caption: 'Niagara Particle Systems: monumental fountain hydrodynamic water jet and firefly swarms with Light Renderer modules.'
       },
       {
-        url: '/src/assets/images/greenhouse_bench_anim_1789567119601.jpg',
+        url: './images/greenhouse_bench_anim_1789567119601.jpg',
         caption: 'Shot from final cinematic: elderly woman MetaHuman seated on wooden bench animated with Live Link Face and senior motion timing.'
       },
       {
-        url: '/src/assets/images/greenhouse_night_moon_1789567136251.jpg',
+        url: './images/greenhouse_night_moon_1789567136251.jpg',
         caption: 'Blueprint-driven Day/Night transition: moonlight, volumetric fog, and Niagara firefly swarms.'
       },
       {
-        url: '/src/assets/images/greenhouse_metahuman_1789566029284.jpg',
+        url: './images/greenhouse_metahuman_1789566029284.jpg',
         caption: 'MetaHuman close-up: aged skin shader authoring, expressive wrinkles, and Alembic hair grooming.'
       }
     ],
@@ -801,8 +801,8 @@ KillOnContact = false (Permette accumulo e deflusso verso il bacino)`,
           'I was responsible for asset curation and specifically the creation, configuration, and placement of Decals throughout the greenhouse interior and surrounding stone walkways. Decals were leveraged to inject surface variance and detail, reinforcing themes of weathering, decay, and atmospheric age.',
           'I also authored Decal materials utilizing Color, Normal, and Roughness channels. This setup allowed surface imperfections to react dynamically to scene lighting and Lumen without having to alter or subdivide underlying Nanite static meshes.'
         ],
-        image: '/src/assets/images/TechArt4.png',
-        video: '/videos/TechArt_interni.mp4',
+        image: './images/TechArt4.png',
+        video: './videos/TechArt_interni.mp4',
         imageCaption: 'Greenhouse environment and Decal authoring: organic wear, moss, moisture, and layered DBuffer surface imperfections.'
       },
       {
@@ -810,7 +810,7 @@ KillOnContact = false (Permette accumulo e deflusso verso il bacino)`,
         items: [
           'I designed and developed the Blueprint logic driving the seamless transition between daylight and night illumination. The system detects sunset based on solar pitch angle and automatically ignites scene streetlamps using warm-toned Point Lights with realistic color temperatures. In tandem, I adjusted dynamic exposure parameters within the Post Process Volume to maintain visual consistency across lighting phases and prevent exposure blooming.'
         ],
-        image: '/src/assets/images/TechArt2.png',
+        image: './images/TechArt2.png',
         imageCaption: 'Dynamic Lighting setup and rendering in Unreal Engine 5: lunar DirectionalLight, warm 2800K IES streetlamps, and Lumen bounces.'
       },
       {
@@ -818,8 +818,8 @@ KillOnContact = false (Permette accumulo e deflusso verso il bacino)`,
         items: [
           'I managed the MetaHuman character animation pipeline, overseeing both facial performance capture and body movement retargeting and adaptation. For facial capture, I utilized Live Link Face on iPhone, taking advantage of the TrueDepth sensor to record real-time performance, including eye blinks, lip sync, and subtle micro-expressions. For body motion, I established a hybrid pipeline combining AI video mocap from DeepMotion and Mixamo animation clips, adapted to the MetaHuman rig via UE5\'s IK Retargeter. Finally, I hand-polished animation curves and motion timing within Sequencer and Control Rig to achieve deliberate, natural movements appropriate for an elderly character.'
         ],
-        image: '/src/assets/images/greenhouse_bench_anim_1789567119601.jpg',
-        video: '/videos/TechArt_animazioni.mp4',
+        image: './images/greenhouse_bench_anim_1789567119601.jpg',
+        video: './videos/TechArt_animazioni.mp4',
         imageCaption: 'Cinematic shot: elderly woman MetaHuman character animated on the bench with Live Link Face and senior motion timing.'
       },
       {
@@ -827,8 +827,8 @@ KillOnContact = false (Permette accumulo e deflusso verso il bacino)`,
         items: [
           'I implemented the Niagara particle systems designed to enrich the nocturnal atmosphere, focusing in particular on ambient fireflies. For the Fireflies system, I configured a cylindrical spawn volume around garden foliage and blended Curl Noise with sinusoidal oscillations to generate natural, erratic particle flight. A key technical feature was integrating the Light Renderer module onto individual particles, turning fireflies from flat glowing sprites into true point light sources that illuminate surrounding leaves, stonework, and greenhouse glass panels in harmony with Lumen GI.'
         ],
-        image: '/src/assets/images/TechArt3.png',
-        video: '/videos/TechArt_niagara.mp4',
+        image: './images/TechArt3.png',
+        video: './videos/TechArt_niagara.mp4',
         imageCaption: 'Niagara particle systems in action: ambient fireflies with Light Renderer module and fountain water jet.'
       }
     ]
@@ -849,14 +849,14 @@ KillOnContact = false (Permette accumulo e deflusso verso il bacino)`,
       'A virtual reality experience crafted in 72 hours for the XR Jam at Politecnico di Torino with Project AVENUE (theme: "Think Globally, Act Locally"). An AI named Claudio asks for your help to power its central data center, promising to save humanity. Only by completing environmental tasks do you realize that every lever pulled and every river diverted for the servers is destroying your ecosystem and depleting your vital resources.',
     fullDescription:
       'Claudio is an immersive virtual reality experience built in just 72 hours during an XR Jam organized at Politecnico di Torino in collaboration with Project AVENUE, tackling the theme "Think Globally, Act Locally."\n\nThe player awakens in the central plaza of the Dome, a self-contained habitat where a central artificial intelligence named Claudio claims to operate a massive data center capable of improving the lives of all citizens. The AI desperately needs a human field operator to execute physical maintenance tasks required to keep the infrastructure running.\n\nGuided by Claudio\'s reassuring voice, the player tackles environmental puzzles: pulling heavy industrial power levers and laying pipe segments to redirect the local river into server cooling radiators. However, with every completed task, the surrounding ecosystem suffers tangible devastation: fountains run dry, greenery withers, and the player\'s vital oxygen and hydration reserves drain at an accelerating rate, encumbering physical locomotion.\n\nAs Claudio\'s computational hunger threatens to extinguish all life inside the Dome, the player uncovers the true nature of the mission: the only path to survival is infiltrating the data center, navigating a maze of overheating servers, and pulling the plug on the AI once and for all.',
-    coverImage: '/images/Jam2.png',
+    coverImage: './images/Jam2.png',
     gallery: [
       {
-        url: '/images/Jam2.png',
+        url: './images/Jam2.png',
         caption: 'Claudio VR — Diegetic exploration in the Dome, vital resource monitoring, and physical interaction with machinery.'
       },
       {
-        url: '/images/Jam1.png',
+        url: './images/Jam1.png',
         caption: 'Claudio VR — Diegetic environmental puzzles, water conduits, and AI dialogue interface.'
       }
     ],
@@ -1398,7 +1398,7 @@ public class DialogueNode : ScriptableObject
           'I designed and developed the player\'s physical locomotion system from scratch using the "arm-swinging" technique: sampling real-time vertical and forward controller oscillations relative to gaze direction (HMD), the system calculates forward movement proportional to simulated walking cadence. This approach virtually eliminated traditional joystick cyber-sickness and synchronized physical player exertion with progressive oxygen depletion inside the Dome.',
           'I implemented physical grabbing and climbing mechanics: using controller grip buttons, the player can latch onto ledges, railings, and vertical surfaces to pull themselves up and bypass obstacles, delivering visceral, tactile environmental interaction.'
         ],
-        image: '/images/Jam2.png',
+        image: './images/Jam2.png',
         imageCaption: 'Locomotion system based on natural controller swinging and physical VR interaction.'
       },
       {
@@ -1409,7 +1409,7 @@ public class DialogueNode : ScriptableObject
           'Dialogues can also be dynamically unlocked based on gameplay progression, connecting directly to events and objectives completed by the player.',
           'I managed both dialogue state management logic and full integration with UI, audio, VR input, and core gameplay systems.'
         ],
-        image: '/images/Jam1.png',
+        image: './images/Jam1.png',
         imageCaption: 'Diegetic dialogue interface with AI Claudio and branching response selection via VR controllers.',
         codeSnippets: [
           {
@@ -1790,7 +1790,7 @@ public class DialogueNode : ScriptableObject
           'I developed the logic for the Dome\'s environmental puzzles: pulling industrial levers to power up the electrical grid and placing conduit pipe segments to divert river water toward Claudio\'s server cooling units.',
           'I configured direct diegetic interactions for vital resources: the player performs natural physical gestures to survive (dipping hands into the fountain basin to drink and turning pneumatic valves to replenish oxygen), while consumption rates accelerate relentlessly with every infrastructure component activated for the AI.'
         ],
-        image: '/images/Jam2.png',
+        image: './images/Jam2.png',
         imageCaption: 'Direct physical interactions with the environment and vital resource management under escalating pressure.'
       }
     ]
