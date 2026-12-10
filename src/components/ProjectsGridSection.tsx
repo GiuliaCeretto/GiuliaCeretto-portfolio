@@ -72,9 +72,9 @@ export function ProjectsGridSection({ projects, onOpenProject }: ProjectsGridSec
                     <ArrowRight className="w-4 h-4 text-white/50 group-hover:text-white group-hover:translate-x-1 transition-all" />
                   </h3>
 
-                  {/* Breve descrizione del prototipo */}
-                  <p className="text-xs sm:text-sm text-white/85 leading-relaxed line-clamp-3 font-sans">
-                    {project.shortDescription}
+                  {/* Breve descrizione del prototipo e ruolo */}
+                  <p className="text-xs sm:text-sm text-white/85 leading-relaxed font-sans">
+                    {project.cardDescription ?? project.shortDescription}
                   </p>
                 </div>
 

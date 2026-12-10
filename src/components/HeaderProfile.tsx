@@ -19,7 +19,7 @@ export function HeaderProfile({}: HeaderProfileProps) {
               <img
                 src="/GiuliaCeretto-portfolio/images/FotoSorridente.JPG"
                 alt="Giulia Ceretto Giannone"
-                className="w-full h-full object-cover object-[center_38%]"
+                className="w-full h-full object-cover object-[49%_47%] scale-150 origin-[49%_47%]"
                 referrerPolicy="no-referrer"
               />
             </div>

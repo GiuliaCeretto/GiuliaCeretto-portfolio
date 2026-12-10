@@ -222,10 +222,15 @@ export function ProjectDetailPage({
             {project.shortDescription}
           </p>
 
-          {/* Project duration as normal plain text */}
-          <p className="text-sm font-mono text-[#22383E]/80 pt-1">
-            Project duration: <span className="font-semibold text-[#22383E]">{project.duration}</span>
-          </p>
+          {/* Project duration & team size as clean plain text */}
+          <div className="text-sm font-mono text-[#22383E]/80 pt-1 space-y-1">
+            <p>
+              Project duration: <span className="font-semibold text-[#22383E]">{project.duration}</span>
+            </p>
+            <p>
+              Team: <span className="font-semibold text-[#22383E]">{project.teamSize}</span>
+            </p>
+          </div>
 
           {/* itch.io Callout Card */}
           {project.externalLink && (
@@ -411,8 +416,34 @@ export function ProjectDetailPage({
 
         </section>
 
-        {/* Key Takeaways */}
-        {project.learnings && project.learnings.length > 0 && (
+        {/* Challenges & Solutions or Key Takeaways */}
+        {project.challengesAndSolutions && project.challengesAndSolutions.length > 0 ? (
+          <section className="space-y-5 p-6 sm:p-8 rounded-3xl bg-[#22383E] border border-[#335C67] text-white shadow-lg">
+            <h2 className="font-display font-bold text-2xl text-white">
+              Challenges & Solutions
+            </h2>
+            <div className="space-y-4 pt-1">
+              {project.challengesAndSolutions.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="p-5 rounded-2xl bg-[#1A2C31] border border-[#335C67] space-y-2.5"
+                >
+                  <h3 className="font-display font-bold text-base sm:text-lg text-[#FFF3B0]">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-white/90 leading-relaxed">
+                    <span className="font-mono font-semibold text-[#E09F3E]">Challenge: </span>
+                    {item.challenge}
+                  </p>
+                  <p className="text-sm sm:text-base text-white/90 leading-relaxed">
+                    <span className="font-mono font-semibold text-emerald-300">Solution: </span>
+                    {item.solution}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : project.learnings && project.learnings.length > 0 ? (
           <section className="space-y-4 p-6 sm:p-8 rounded-3xl bg-[#22383E] border border-[#335C67] text-white shadow-lg">
             <h2 className="font-display font-bold text-2xl text-white">
               Key Takeaways
@@ -426,7 +457,7 @@ export function ProjectDetailPage({
               ))}
             </ul>
           </section>
-        )}
+        ) : null}
 
         {/* Bottom Pagination to Next / Prev Project */}
         <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">

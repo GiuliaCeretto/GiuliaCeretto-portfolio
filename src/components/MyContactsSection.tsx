@@ -1,6 +1,6 @@
 import { Linkedin, Download, Mail, ExternalLink } from 'lucide-react';
 import { CV_DATA } from '../data/projectsData';
-import { downloadCVPdf } from '../utils/generateCVPdf';
+import { CV_PDF_URL, CV_PDF_FILENAME } from '../utils/generateCVPdf';
 
 export function MyContactsSection() {
   return (
@@ -44,9 +44,10 @@ export function MyContactsSection() {
           </a>
 
           {/* 2. Scarica il CV (Auburn Red) */}
-          <div
+          <a
             id="contact-cv"
-            onClick={downloadCVPdf}
+            href={CV_PDF_URL}
+            download={CV_PDF_FILENAME}
             className="group cursor-pointer p-6 rounded-2xl bg-[#22383E] border border-[#335C67] hover:border-[#9E2A2B] transition-all duration-300 shadow-md hover:shadow-2xl hover:shadow-[#22383E]/25 flex flex-col justify-between space-y-4 hover:-translate-y-1"
           >
             <div className="flex items-center justify-between">
@@ -66,9 +67,9 @@ export function MyContactsSection() {
 
             <div className="pt-2 border-t border-[#335C67]/70 text-xs font-mono text-white/90 group-hover:text-white group-hover:underline flex items-center gap-1.5 font-medium">
               <Download className="w-3.5 h-3.5 text-[#E09F3E]" />
-              <span>Download Giulia_Ceretto_Giannone_CV.pdf</span>
+              <span>Download {CV_PDF_FILENAME}</span>
             </div>
-          </div>
+          </a>
 
           {/* 3. Email diretta (Hunyadi Yellow / Amber) */}
           <a

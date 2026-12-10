@@ -68,6 +68,7 @@ export interface Project {
   duration: string;
   context: string;
   shortDescription: string;
+  cardDescription?: string;
   fullDescription: string;
   coverImage: string;
   gallery: GalleryItem[];
@@ -85,6 +86,11 @@ export interface Project {
     points?: string[];
   }>;
   learnings: string[];
+  challengesAndSolutions?: Array<{
+    title: string;
+    challenge: string;
+    solution: string;
+  }>;
   playableDemo: PlayableDemoConfig;
   gameplayVideo?: GameplayVideoData;
   externalLink?: string;

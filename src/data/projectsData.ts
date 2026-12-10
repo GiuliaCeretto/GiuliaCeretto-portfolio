@@ -7,15 +7,17 @@ export const PROJECTS_DATA: Project[] = [
     subtitle: '2D Narrative Platformer',
     engine: 'Unity',
     engineVersion: 'Unity 2022.3 LTS',
-    genre: '2D Narrative Puzzle Platformer',
+    genre: '2D Narrative Platformer',
     role: 'Gameplay & Systems Programmer',
-    teamSize: 'Team of 5 (2 Programmers, 2 Artists, 1 Game Designer)',
+    teamSize: 'Team of 6 (2 Programmers, 1 Level Designer, 2 2D Artists, 1 Sound Designer)',
     duration: 'March 2025 – July 2025',
     context: 'Game Design Course Project — Cinema and New Media Engineering, Politecnico di Torino',
     shortDescription:
-      'A story-driven platformer in Unity where the player controls a hermit crab searching for its lost mother in the ocean depths. Each level introduces unique shells granting special abilities to solve environmental puzzles and navigate hazardous currents.',
+      'A 2D narrative platformer in Unity across 2 playable levels (~20-minute playtest) where a hermit crab searches the ocean depths for its lost mother, unlocking magical shells to traverse hazards and reach hidden areas.',
+    cardDescription:
+      'A 2D narrative platformer where a hermit crab explores the ocean depths using magical shells. As Gameplay & Systems Programmer, I implemented shell abilities, enemy movement and damage, the hermit crab\'s health and oxygen systems, and hazards.',
     fullDescription:
-      'Shell We Go! is a prototype developed for the Game Design course at Politecnico di Torino. In my role as Gameplay Programmer, I collaborated closely with another programmer, level designer, and 2D artists, primarily focusing on implementing core gameplay mechanics and their interactions with the level.\n\nI worked on the hermit crab\'s movement system and the abilities tied to different magical shells, including double jumping, dashing, bioluminescence, and obstacle breaking. I also developed the oxygen management system, its real-time UI feedback, and interactions with enemies, environmental hazards, and level elements.',
+      'Shell We Go! is a 2D narrative platformer built across 2 playable levels (roughly a 20-minute playtest) for the Game Design course at Politecnico di Torino. Working in a 6-person team—with another programmer, a level designer, a sound designer, and two 2D artists—using Git and GitHub for version control, I primarily focused on implementing core gameplay mechanics and their interactions with the levels.\n\nI built the hermit crab\'s movement system and the abilities tied to different magical shells: double jumping, dashing, breaking obstacles, and bioluminescence, which illuminates dark underwater areas to reveal the path forward. I also developed the oxygen management system, its real-time UI feedback, the hermit crab\'s health and respawn system, and enemy movement and damage mechanics alongside environmental hazards.',
     coverImage: '/GiuliaCeretto-portfolio/images/ShellWeGo.png',
     gallery: [
       {
@@ -32,6 +34,7 @@ export const PROJECTS_DATA: Project[] = [
       }
     ],
     tags: ['Unity', 'C#', '2D Physics', 'UI Systems', 'State Management'],
+    homeTags: ['C#', '2D Physics', 'UI Systems', 'State Management'],
     techStack: [
       {
         category: 'Engine & Tools',
@@ -244,7 +247,7 @@ public class ShellController : MonoBehaviour
       {
         category: 'Gameplay, Shell Abilities & UI Interactions',
         items: [
-          'I collaborated with another programmer on developing the core gameplay mechanics, integrating them with level design and 2D visual assets created by the artists. I implemented the ability system for the different shells: double jump, dash, and bioluminescence. I also contributed to overall system integration and debugging, ensuring mechanics functioned smoothly throughout the levels.'
+          'I implemented the ability system for the three shells (double jump, dash, and bioluminescence, which illuminates dark zones to reveal the path), integrating them with level geometry and 2D sprite assets. I also fixed transition and physics bugs—such as residual dash momentum carrying over when swapping shells mid-air and collider overlap edge cases near destructible obstacles.'
         ],
         video: '/GiuliaCeretto-portfolio/videos/SWG_clip1_low.mp4',
         image: '/GiuliaCeretto-portfolio/images/ShellWeGo1.png',
@@ -254,7 +257,7 @@ public class ShellController : MonoBehaviour
       {
         category: 'Modular Oxygen System & Visual Feedback',
         items: [
-          'I developed a modular oxygen management system linked to player health, coding the progressive consumption logic and real-time HUD bubble updates in C#. I also configured underwater hazard zones where oxygen depletion is active and integrated game over / respawn conditions when air is exhausted.'
+          'I developed a modular oxygen management system linked to player health, implementing the progressive consumption logic and real-time HUD bubble updates in C#. I also configured underwater hazard zones where oxygen depletion is active and integrated game-over and respawn conditions when air is exhausted.'
         ],
         video: '/GiuliaCeretto-portfolio/videos/SWG_clip2_low.mp4',
         image: '/GiuliaCeretto-portfolio/images/ShellWeGo.png',
@@ -350,22 +353,39 @@ public class ShellController : MonoBehaviour
         }
       },
       {
-        category: 'Hazards & Environmental Interactions',
+        category: 'Enemies (Movement & Damage), Health System & Hazards',
         items: [
-          'I implemented several environmental hazards, including spikes and obstacles, along with enemy interactions. I also helped build interactive environmental elements such as crumbling platforms and schools of fish that propel the player forward.'
+          'I implemented enemy movement patterns and damage logic, along with the hermit crab\'s health and respawn management system. I also implemented environmental hazards such as spikes and obstacles, and helped build interactive level elements including crumbling platforms and schools of fish that propel the player forward.'
         ],
         video: '/GiuliaCeretto-portfolio/videos/SWG_clip3_low.mp4',
         image: '/GiuliaCeretto-portfolio/images/ShellWeGo2.png',
-        imageCaption: 'Environmental puzzles and special shell abilities',
-        videoCaption: 'Clip 3 — Hazards and environmental interactions (continuous loop)'
+        imageCaption: 'Enemies, environmental hazards, and special shell interactions',
+        videoCaption: 'Clip 3 — Enemies, hazards, and environmental interactions (continuous loop)'
       }
     ],
-    learnings: [
-      'Gained deeper proficiency with Unity, particularly with Inspector workflows, Prefabs, and Scene hierarchy organization.',
-      'Learned to design modular, maintainable scripts, streamlining debugging and mechanic integration.',
-      'Enhanced collaborative workflow with programmers, level designers, and artists using version control and constant communication.',
-      'Deepened knowledge of linking gameplay logic with UI and visual feedback to make mechanics intuitive and responsive.',
-      'Developed greater autonomy in task management and maintaining stable builds across development milestones.'
+    learnings: [],
+    challengesAndSolutions: [
+      {
+        title: 'Synchronizing Enemy Damage, Movement & Hermit Crab Health Lifecycle',
+        challenge:
+          'Ensuring moving enemies and environmental hazards trigger damage reliably against the hermit crab\'s health without causing double-hit collisions or leaving stale states across checkpoint respawns.',
+        solution:
+          'Implemented enemy movement and collision damage logic directly connected to LifeController, centralizing hit handling, health updates, and clean state resets shared across enemy attacks, hazards, and oxygen depletion.'
+      },
+      {
+        title: 'Parallel Development Across Two Programmers and a Level Designer in the Same Scenes',
+        challenge:
+          'With 2 programmers and 1 level designer iterating simultaneously across 2 Unity levels on GitHub, editing monolithic .unity scene files directly caused frequent merge conflicts.',
+        solution:
+          'Adopted a Prefab-first architecture on GitHub feature branches: checkpoints, enemies, hazards, oxygen zones, shell pickups, and HUD panels were encapsulated into modular nested Prefabs, keeping gameplay script logic decoupled from scene hierarchy changes.'
+      },
+      {
+        title: 'Decoupling Oxygen Timing from UI Rendering & Respawn Lifecycle',
+        challenge:
+          'Keeping the timed oxygen countdown synchronized with underwater hazard zones and player death/respawn states without triggering runtime allocations or tight coupling to UI animations.',
+        solution:
+          'Built Ossigeno.cs around pre-allocated UI bubble Image arrays and clean Start/Stop consumption hooks that notify the HUD and delegate death handling directly to LifeController.'
+      }
     ]
   },
   {
@@ -381,6 +401,8 @@ public class ShellController : MonoBehaviour
     context: 'Student Team Level Up Lab — Politecnico di Torino',
     shortDescription:
       'An atmospheric adventure in Unreal Engine 5 where the player controls a manta ray gliding and diving across a vast desert. Gameplay focuses on fluid traversal, environmental navigation, and interactive elements including bounce pads and high-speed transit lines.',
+    cardDescription:
+      'A 3D atmospheric adventure where a manta ray glides and dives across an expansive sand desert. As Gameplay Programmer, I built traversal mechanics, bounce pads, accelerated transit lines, PCG placement, and FMOD audio integration.',
     fullDescription:
       'Kima is an atmospheric adventure developed in Unreal Engine by the multidisciplinary student team Level Up Lab at Politecnico di Torino, completed in June 2026. The player controls a manta ray gliding over an expansive desert landscape in an experience centered around fluid motion, platforming, and environmental navigation—combining open exploration with traversal challenges to evoke a sense of discovery and progression.\n\nAs Gameplay Programmer, I worked closely with another programmer, game designers, 3D artists, and the sound designer. As my first project in Unreal Engine, this was instrumental in learning the engine from the ground up and mastering visual scripting with Blueprints, giving me methodology, rigor, and autonomy in prototyping core gameplay mechanics.',
     coverImage: '/GiuliaCeretto-portfolio/images/kima/kima_screenshot_1.png',
@@ -409,7 +431,7 @@ public class ShellController : MonoBehaviour
       }
     ],
     tags: ['Unreal Engine 5', 'C++', 'Blueprints', 'Custom Movement', 'FMOD Studio', '3Cs & Game Feel'],
-    homeTags: ['Unreal Engine 5', 'C++', 'Blueprints', 'FMOD Studio'],
+    homeTags: ['C++', 'Blueprints', 'FMOD Studio'],
     techStack: [
       {
         category: 'Engine & Audio',
@@ -572,6 +594,8 @@ public class ShellController : MonoBehaviour
     context: 'Technical Art Course (A.Y. 2025/2026) — Politecnico di Torino',
     shortDescription:
       'A project developed for the Technical Art course at Politecnico di Torino: an Unreal Engine 5 development track centered around an abandoned greenhouse, featuring night lighting, materials and decals, MetaHuman integration, animation pipelines, and Niagara particle systems.',
+    cardDescription:
+      'A Technical Art showcase set in an abandoned greenhouse lit by moonlight and fireflies. I handled DBuffer decals, the Blueprint day/night lighting cycle, MetaHuman animation pipelines, and Niagara particle systems.',
     fullDescription:
       'This project aimed to create and integrate technical and artistic elements inside an environment built in Unreal Engine 5.\n\nThe scene is set in an abandoned greenhouse surrounded by an overgrown garden. Starting with the environment layout, we developed lighting and materials to define mood and visual fidelity. We subsequently integrated a MetaHuman with realistic animations, alongside custom visual effects built in Niagara. Finally, we directed a cinematic sequence to highlight and present the overall environment and technical milestones.',
     coverImage: '/GiuliaCeretto-portfolio/images/TechArt4.png',
@@ -616,7 +640,6 @@ public class ShellController : MonoBehaviour
       'PCG'
     ],
     homeTags: [
-      'Unreal Engine 5',
       'MetaHuman Animation',
       'Live Link Face',
       'Blueprint Scripting'
@@ -847,6 +870,8 @@ KillOnContact = false (Permette accumulo e deflusso verso il bacino)`,
       'XR Jam (72h) — Politecnico di Torino in collaboration with Project AVENUE (May 2026) | Theme: "Think Globally, Act Locally"',
     shortDescription:
       'A virtual reality experience crafted in 72 hours for the XR Jam at Politecnico di Torino with Project AVENUE (theme: "Think Globally, Act Locally"). An AI named Claudio asks for your help to power its central data center, promising to save humanity. Only by completing environmental tasks do you realize that every lever pulled and every river diverted for the servers is destroying your ecosystem and depleting your vital resources.',
+    cardDescription:
+      'A 72-hour XR Jam VR narrative survival puzzle where aiding an AI steadily depletes the Dome\'s ecosystem. As VR Developer, I built arm-swinging locomotion and climbing, the data-driven dialogue system, and diegetic puzzles.',
     fullDescription:
       'Claudio is an immersive virtual reality experience built in just 72 hours during an XR Jam organized at Politecnico di Torino in collaboration with Project AVENUE, tackling the theme "Think Globally, Act Locally."\n\nThe player awakens in the central plaza of the Dome, a self-contained habitat where a central artificial intelligence named Claudio claims to operate a massive data center capable of improving the lives of all citizens. The AI desperately needs a human field operator to execute physical maintenance tasks required to keep the infrastructure running.\n\nGuided by Claudio\'s reassuring voice, the player tackles environmental puzzles: pulling heavy industrial power levers and laying pipe segments to redirect the local river into server cooling radiators. However, with every completed task, the surrounding ecosystem suffers tangible devastation: fountains run dry, greenery withers, and the player\'s vital oxygen and hydration reserves drain at an accelerating rate, encumbering physical locomotion.\n\nAs Claudio\'s computational hunger threatens to extinguish all life inside the Dome, the player uncovers the true nature of the mission: the only path to survival is infiltrating the data center, navigating a maze of overheating servers, and pulling the plug on the AI once and for all.',
     coverImage: '/GiuliaCeretto-portfolio/images/Jam2.png',
@@ -861,7 +886,7 @@ KillOnContact = false (Permette accumulo e deflusso verso il bacino)`,
       }
     ],
     tags: ['XR Jam', 'Unity', 'VR Development', 'Arm-Swinging Locomotion', 'Dialogue Systems', 'Physics Interaction'],
-    homeTags: ['Unity', 'VR Development', 'Arm-Swinging Locomotion', 'Dialogue Systems'],
+    homeTags: ['VR Development', 'Arm-Swinging Locomotion', 'Dialogue Systems'],
     techStack: [
       {
         category: 'Engine & XR Framework',
@@ -1800,150 +1825,102 @@ public class DialogueNode : ScriptableObject
 export const CV_DATA = {
   personalInfo: {
     fullName: 'Giulia Ceretto Giannone',
-    title: 'Gameplay & Systems Programmer',
-    tagline: 'Specialized in game development, gameplay architectures, physics simulation, and accessibility.',
+    title: 'Game Programmer',
+    tagline: 'Master\'s graduate in Cinema and New Media Engineering (110/110 cum laude) with a background in Computer Engineering.',
     email: 'cg.giulia@gmail.com',
-    phone: '+39 377 973 1827',
-    location: 'Collegno (Turin), Italy',
+    phone: '+39 3779731827',
+    location: 'Collegno (TO), Italy',
     linkedin: 'https://linkedin.com/in/giulia-ceretto-giannone',
     github: 'https://github.com/giuliaceretto',
     summary:
-      'Master\'s student in Cinema and New Media Engineering with a solid foundation in Computer Engineering (Bachelor\'s degree from Politecnico di Torino). Specialized in game development and interactive media with Unity (C#) and Unreal Engine (Blueprints & C++). Currently conducting pioneering corporate thesis research focused on game accessibility for visually impaired players. Proven track record in rapid prototyping within the multidisciplinary student team Level Up Lab. Strong analytical problem-solving skills, structured software engineering methodology, and a passion for responsive, high-performance gameplay.'
+      'Master\'s graduate in Cinema and New Media Engineering (110/110 cum laude), with a solid foundation in Computer Engineering. Strong interest in video game and interactive media development, with experience in Unity and Unreal Engine. For my thesis, developed in collaboration with Games on a Chair, I built a Unity package that makes the game Feed It accessible to blind players, featuring navigation, environmental description, and interaction capabilities. Completed numerous group projects during my Master\'s studies and within the multidisciplinary student team Level Up Lab. Strong problem-solving and teamwork skills, a structured approach to project development, and high adaptability in technical and dynamic environments.'
   },
   skills: [
     {
       category: 'Game Engines & 3D Tools',
       skills: [
-        { name: 'Unity Engine (2D & 3D)', level: 'Advanced' },
-        { name: 'Unreal Engine 5 (Blueprints & C++)', level: 'Advanced' },
-        { name: 'Blender (3D Modeling & Rigging)', level: 'Intermediate' },
-        { name: 'FMOD Studio (Audio Middleware)', level: 'Advanced' },
-        { name: 'Steam Audio / Spatial HRTF', level: 'Advanced' },
-        { name: 'VR Systems & Locomotion', level: 'Intermediate' }
+        { name: 'Unity', level: 'Advanced' },
+        { name: 'Unreal Engine (Blueprints)', level: 'Advanced' },
+        { name: 'GitHub', level: 'Advanced' },
+        { name: 'Blender', level: 'Intermediate' }
       ]
     },
     {
       category: 'Programming Languages',
       skills: [
-        { name: 'C# (.NET / Unity Scripting)', level: 'Advanced' },
-        { name: 'C++ (Unreal Engine / Core Algorithms)', level: 'Intermediate' },
-        { name: 'Python (Tooling & Data)', level: 'Advanced' },
-        { name: 'C (Low-Level Systems & Architectures)', level: 'Proficient' },
-        { name: 'Java (OOP & Data Structures)', level: 'Proficient' },
-        { name: 'HLSL / Shader Graph', level: 'Learning' }
+        { name: 'C#', level: 'Advanced' },
+        { name: 'Python', level: 'Advanced' },
+        { name: 'C', level: 'Proficient' },
+        { name: 'Java', level: 'Proficient' }
       ]
     },
     {
-      category: 'Audiovisual Software & Production Tools',
+      category: 'Audiovisual Software',
       skills: [
-        { name: 'Git & GitHub', level: 'Advanced' },
-        { name: 'Perforce Helix Core', level: 'Intermediate' },
         { name: 'DaVinci Resolve', level: 'Advanced' },
         { name: 'Adobe After Effects', level: 'Intermediate' },
-        { name: 'Nuke (Compositing)', level: 'Proficient' },
-        { name: 'Jira / Trello / Agile Dev', level: 'Advanced' }
+        { name: 'Nuke', level: 'Proficient' }
       ]
     }
   ] as CVSkillCategory[],
   experiences: [
     {
-      role: 'Gameplay & Systems Programmer',
-      organization: 'Level Up Lab — Student Team at Politecnico di Torino',
-      period: 'September 2025 – August 2026',
+      role: 'Programmer',
+      organization: 'Level Up Lab, Politecnico di Torino student team',
+      period: '09/2025 – 07/2026',
       location: 'Turin, Italy',
       description: [
-        'Actively collaborated in a multidisciplinary team of 10+ members (programmers, 3D artists, sound designers, and game designers) designing and developing the RayRunaway prototype.',
-        'Developed custom movement components in Unreal Engine 5 with Blueprints for fluid sand dune navigation (custom physics and aerodynamics).',
-        'Implemented sprint mechanics, energy collection loops, Timeline interpolation, and FMOD Studio audio middleware integration.',
-        'Maintained stable playable builds, conducted performance profiling sessions, and managed collaborative debugging via version control.'
+        'Collaborated within a multidisciplinary team on the design and development of a video game prototype.',
+        'Used Unreal Engine and Blueprints to develop interactive gameplay features.'
       ],
-      tags: ['Unreal Engine 5', 'Blueprints', 'FMOD', 'Movement Physics', 'Game Prototyping']
+      tags: ['Unreal Engine', 'Blueprints', 'Game Prototyping', 'Teamwork']
     },
     {
-      role: 'Researcher & Gameplay Developer (Corporate Thesis)',
-      organization: 'Politecnico di Torino in corporate partnership',
-      period: 'October 2025 – Present',
-      location: 'Turin, Italy',
-      description: [
-        'Conceptualized and programmed "EchoSense", a high-accessibility 3D prototype 100% playable by visually impaired gamers.',
-        'Engineered echolocation algorithms based on Fibonacci raycasting and real-time sound propagation utilizing Steam Audio HRTF binaural processing.',
-        'Designed advanced haptic feedback systems and an event-driven architecture for integrated screen reader navigation across menus and gameplay.'
-      ],
-      tags: ['Unity', 'C#', 'Accessibility', 'Spatial Audio HRTF', 'Haptics']
-    },
-    {
-      role: 'VR Developer & Gameplay Programmer',
-      organization: 'XR Jam (72h) — Project AVENUE, Politecnico di Torino',
-      period: 'May 2026',
-      location: 'Turin, Italy',
-      description: [
-        'Rapid 72-hour development of the virtual reality experience "Claudio" on the theme "Think Globally, Act Locally".',
-        'Designed and implemented physics-based arm-swinging locomotion and VR climbing, dramatically reducing cyber-sickness.',
-        'Created a non-linear diegetic multiple-choice dialogue tree with the central AI alongside a systemic vital resource depletion loop.'
-      ],
-      tags: ['XR Jam', 'Unity', 'VR Locomotion', 'Dialogue Systems', 'Rapid Prototyping']
-    },
-    {
-      role: 'Private Academic Tutor',
+      role: 'Freelance Academic Tutor',
       organization: 'Self-employed',
       period: '2023 – Present',
-      location: 'Turin and surrounding area, Italy',
+      location: 'Turin area, Italy',
       description: [
-        'Provided personalized tutoring in STEM subjects (Mathematics, Physics, Computer Science Fundamentals, and Programming) for middle and high school students.',
-        'Cultivated strong pedagogical communication, active listening, patience, structured breakdown of complex problems, and effective time management.'
+        'Supported middle and high school students in learning STEM and scientific subjects.'
       ],
-      tags: ['Teaching', 'Problem Solving', 'Communication', 'Math & Algorithms']
+      tags: ['Teaching', 'STEM', 'Problem Solving', 'Communication']
     },
     {
       role: 'Summer Camp Counselor',
-      organization: 'Cooperativa Sociale 3e60',
-      period: 'July 2024 & July 2025',
+      organization: 'Cooperativa Sociale 3e60 - Collegno (TO)',
+      period: '07/2024 & 07/2025',
       location: 'Collegno (TO), Italy',
       description: [
-        'Organized and coordinated educational games, sports activities, and creative workshops for large youth groups.',
-        'Developed situational leadership, conflict resolution, active listening, and strong team spirit.'
+        'Organized and managed group activities.'
       ],
-      tags: ['Teamwork', 'Leadership', 'Event Organization', 'Adaptability']
-    },
-    {
-      role: 'Waitstaff – International Work Experience',
-      organization: 'Baked',
-      period: 'June 2019 – July 2019',
-      location: 'Hove, Brighton & Hove, United Kingdom',
-      description: [
-        'International customer-facing work experience in a fast-paced multicultural hospitality environment.',
-        'Honed English language fluency in a professional setting while strengthening flexibility and real-time problem-solving.'
-      ],
-      tags: ['English Language', 'Customer Care', 'Stress Resistance', 'Teamwork']
+      tags: ['Teamwork', 'Leadership', 'Event Organization']
     }
   ] as CVExperience[],
   education: [
     {
       degree: 'Master\'s Degree in Cinema and New Media Engineering',
       institution: 'Politecnico di Torino',
-      period: 'October 2024 – Present',
+      period: '10/2024 – 12/2026',
       location: 'Turin, Italy',
       details: [
-        'Specialized curriculum focused on the intersection of advanced programming, interactive media, and computer graphics.',
-        'Corporate research thesis on video game accessibility for visually impaired players using spatial audio and haptics.',
-        'Key courses: Game Design, Virtual Reality, Technical Art for Cinema and Videogames, Computer Animation, Digital Audio and Multimedia.'
+        'Final Grade: 110/110 cum laude',
+        'Thesis: "A Unity package for video game accessibility for blind players: navigation, environmental description, and interaction in Feed It" in collaboration with Games on a Chair'
       ],
-      coursework: ['Game Design', 'Virtual Reality', 'Technical Art for Film and Videogames', 'Computer Graphics', 'Spatial Audio Processing']
+      coursework: ['Game Design', 'Virtual Reality', 'Technical Art for Cinema and Videogames', 'Computer Animation', 'Digital Audio and Multimedia']
     },
     {
       degree: 'Bachelor\'s Degree in Computer Engineering',
       institution: 'Politecnico di Torino',
-      period: 'October 2020 – July 2024',
+      period: '10/2020 – 07/2024',
       location: 'Turin, Italy',
       details: [
-        'Comprehensive theoretical and practical grounding in computer architecture, complex data structures and algorithms, operating systems, object-oriented programming (C/C++, Java), databases, and numerical analysis.',
-        'Hands-on team software engineering experience adhering to rigorous version control and architectural principles.'
+        'Core foundations in computer architecture, algorithms and data structures, operating systems, OOP, and software engineering.'
       ],
-      coursework: ['Algorithms & Programming (C/C++)', 'Computer Architecture', 'Operating Systems', 'Object-Oriented Programming (Java)', 'Databases', 'Physics & Mathematical Analysis']
+      coursework: ['Algorithms & Programming (C)', 'Computer Architecture', 'Operating Systems', 'Object-Oriented Programming (Java)', 'Databases']
     }
   ] as CVEducation[],
   languages: [
     { language: 'Italian', level: 'Native' },
-    { language: 'English', level: 'B2 — Cambridge English B2 First (Fluent spoken and written)' }
+    { language: 'English', level: 'B2 – Cambridge English B2 First' }
   ]
 };
