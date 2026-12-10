@@ -145,7 +145,7 @@ export function Hero({ onExploreProjects, onOpenDemos, onOpenAbout, onOpenCV, on
                 <div className="relative flex flex-col items-center text-center">
                   <div className="relative w-36 h-36 rounded-2xl overflow-hidden border-2 border-indigo-500/40 shadow-inner mb-3">
                     <img
-                      src="./images/FotoSorridente.JPG"
+                      src="/GiuliaCeretto-portfolio/images/FotoSorridente.JPG"
                       alt="Giulia Ceretto Giannone"
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"

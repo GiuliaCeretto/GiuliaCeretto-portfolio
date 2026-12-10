@@ -265,8 +265,7 @@ export function ProjectDetailPage({
               {project.videoEmbedUrl.endsWith('.mp4') ||
               project.videoEmbedUrl.endsWith('.webm') ||
               project.videoEmbedUrl.endsWith('.ogg') ||
-              project.videoEmbedUrl.startsWith('./videos/') ||
-              project.videoEmbedUrl.startsWith('/videos/') ||
+              project.videoEmbedUrl.includes('/videos/') ||
               project.videoEmbedUrl.includes('.mp4') ? (
                 <video
                   ref={videoRef}
